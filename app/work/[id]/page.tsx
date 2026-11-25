@@ -63,6 +63,36 @@ export default async function WorkPage({ params }: WorkPageProps) {
           </div>
         </div>
       </section>
+      {(work.delivered || work.currentlyWorkingOn) ? (
+        <section className="mx-auto grid max-w-[1280px] gap-10 border-t border-outline-variant/20 py-12 md:grid-cols-2">
+          {work.delivered ? (
+            <div>
+              <p className="font-label text-label-caps uppercase tracking-[0.24em] text-primary/45">Delivered</p>
+              <ul className="mt-6 space-y-4">
+                {work.delivered.map((item) => (
+                  <li key={item} className="flex gap-3 leading-7 text-on-surface-variant">
+                    <span aria-hidden className="mt-3 h-2 w-2 shrink-0 rounded-full bg-primary" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {work.currentlyWorkingOn ? (
+            <div>
+              <p className="font-label text-label-caps uppercase tracking-[0.24em] text-primary/45">Currently working on</p>
+              <ul className="mt-6 space-y-4">
+                {work.currentlyWorkingOn.map((item) => (
+                  <li key={item} className="flex gap-3 leading-7 text-on-surface-variant">
+                    <span aria-hidden className="mt-3 h-2 w-2 shrink-0 rounded-full bg-primary-container" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
     </main>
   );
 }

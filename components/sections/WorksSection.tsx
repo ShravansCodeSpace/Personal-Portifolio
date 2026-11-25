@@ -39,7 +39,7 @@ export function WorksSection() {
               <div className={`space-y-6 ${index % 2 === 1 ? "md:order-2" : ""}`}>
                 <p className="text-xl leading-relaxed text-on-surface-variant">{work.description}</p>
                 <ul className="space-y-3 font-label text-sm uppercase tracking-widest text-primary/60">
-                  {work.outcomes.map((outcome) => (
+                  {(work.responsibilities ?? work.outcomes).map((outcome) => (
                     <li key={outcome} className="flex items-center gap-4">
                       <span className="h-2 w-2 rounded-full bg-primary" />
                       {outcome}
@@ -71,7 +71,10 @@ export function WorksSection() {
                 <p className="absolute bottom-6 left-6 font-label text-label-caps uppercase tracking-widest text-white/50">
                   {work.client} // {work.year}
                 </p>
-                <ArrowUpRight aria-hidden className="absolute right-6 top-6 h-6 w-6 text-white/50 transition group-hover:text-white" />
+                <span className="absolute right-5 top-5 inline-flex min-h-11 items-center gap-2 rounded border border-white/30 bg-black/75 px-4 font-label text-label-caps uppercase text-white shadow-lift transition group-hover:border-primary group-hover:bg-primary group-hover:text-[var(--pitch-black)] group-focus-visible:border-primary group-focus-visible:bg-primary group-focus-visible:text-[var(--pitch-black)] sm:right-6 sm:top-6">
+                  View project
+                  <ArrowUpRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
               </Link>
             </div>
           </article>

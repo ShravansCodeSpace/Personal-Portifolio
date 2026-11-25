@@ -23,6 +23,9 @@ export interface Work {
   imageAlt: string;
   tags: string[];
   outcomes: string[];
+  responsibilities?: string[];
+  delivered?: string[];
+  currentlyWorkingOn?: string[];
   year: number;
 }
 
@@ -123,20 +126,34 @@ export const works: Work[] = [
   {
     id: "samsung-commerce",
     title: "Nendrasy's",
-    client: "Samsung SIEL ShopApp",
+    client: "Samsung Web Migration",
     period: "Feb 2025 - Present",
     role: "Senior SAP Commerce Developer",
     description:
-      "Working as technical point of contact for a 7-member SAP Commerce team on the Samsung SIEL ShopApp project, delivering order lifecycle, mobile app, SSO, notification, and rollout work on SAP Commerce Cloud 2211.",
+      "Currently working on Samsung web migration as a Senior SAP Commerce Developer. Responsibilities include supporting migration delivery, coordinating technical implementation, and collaborating with the wider team to move web commerce capabilities onto the target platform.",
     caseStudySummary:
-      "Leading SAP Commerce Cloud 2211 development for Samsung SIEL ShopApp, Samsung's mobile commerce platform. As Technical POC, enhanced SSO authentication, OCC APIs, order lifecycle event triggers, MoEngage notifications, and customer engagement integrations for a smoother mobile shopping experience.",
+      "Current assignment: Samsung web migration. Previously delivered Samsung SIEL ShopApp capabilities on SAP Commerce Cloud 2211, including SSO, OCC APIs, order lifecycle event triggers, MoEngage notifications, and customer engagement integrations.",
     image: "/assets/case-studies/samsung-shopapp.svg",
     imageAlt: "Abstract commerce cloud architecture visualization",
-    tags: ["Hybris 2211", "MoEngage", "OCC APIs", "Recommendations"],
+    tags: ["SAP Commerce", "Web Migration", "Samsung SIEL ShopApp", "Hybris 2211", "OCC APIs"],
     outcomes: [
       "Event-based order notification triggers",
       "OCC API support for app journeys",
       "2 live production rollouts"
+    ],
+    responsibilities: [
+      "Contribute to Samsung web migration delivery as a Senior SAP Commerce Developer",
+      "Support technical implementation and migration coordination across the delivery team",
+      "Work with stakeholders to move web commerce capabilities onto the target platform"
+    ],
+    delivered: [
+      "Delivered two production rollouts",
+      "Implemented event-based order notification triggers",
+      "Extended OCC APIs for mobile app journeys",
+      "Enhanced SSO and customer engagement integrations",
+    ],
+    currentlyWorkingOn: [
+      "Samsung web migration"
     ],
     year: 2025
   },
