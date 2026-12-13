@@ -189,6 +189,76 @@ export const caseStudies: CaseStudy[] = [
     ]
   },
   {
+    id: "regional-payment-order-processing",
+    title: "Tracing a Stalled Payment Order",
+    eyebrow: "SAP Commerce payment lifecycle",
+    summary:
+      "A temporary order stayed unresolved even though its scheduled status-check job completed. The investigation uncovered two separate failure points: shared-provider payment-mode configuration could replace the eligible order batch, and an empty provider response could crash the processing path.",
+    problem:
+      "The job appeared successful, but an eligible temporary order was not progressing and there was no corresponding provider status lookup. Because several payment modes shared one provider, reviewing only the active storefront mode did not reveal the selection issue. A later response with a missing results list also exposed a null-safety gap.",
+    resolution:
+      "I traced how eligible orders were grouped by provider, reviewed every payment mode using that provider, and corrected the processing-age configuration or disabled unused modes. I also hardened the response handling so a null or empty result is treated as no matching payment and does not stop other temporary orders from being processed.",
+    image: "/assets/case-studies/payment-order-flow.svg",
+    imageAlt: "Flow diagram showing temporary orders grouped by provider, payment-mode configuration, status lookup, and safe handling of empty responses",
+    tags: ["SAP Commerce", "Payment Lifecycle", "CronJob", "Provider Integration", "Configuration", "Null Safety"],
+    sections: [
+      {
+        heading: "Feature Requirement",
+        body: [
+          "A scheduled process checks eligible temporary orders against the payment provider and uses the returned payment status to decide whether an order can continue through its lifecycle. The process needs to select the right orders, make the status lookup, and keep processing the remaining batch when one response is incomplete.",
+          "This is especially important during regional rollouts, where multiple payment modes can share the same provider implementation while carrying different configuration."
+        ]
+      },
+      {
+        heading: "What Made It Look Successful",
+        body: [
+          "The cron job ran without reporting a top-level failure, but the order remained temporary. Logs showed no provider status request for that order, which narrowed the investigation to order selection and grouping before the API call rather than to the provider's status response.",
+          "That distinction mattered: a successful scheduler execution does not prove that the expected order reached the provider strategy."
+        ]
+      },
+      {
+        heading: "Root Cause: Shared-Provider Grouping",
+        body: [
+          "The global processor grouped temporary orders by payment provider, not by payment-mode code. Multiple live and test modes therefore contributed to the same provider batch. Some unused modes were missing the minimum and maximum order-age settings used by the selection logic; as the modes were iterated, an empty or differently filtered list could replace the batch collected for that provider.",
+          "The active order and its provider reference were valid. The order was being lost earlier, while the shared-provider batch was assembled."
+        ]
+      },
+      {
+        heading: "Implementation and Configuration Review",
+        body: [
+          "I compared the complete set of payment modes that used the provider, including modes not exposed in the storefront. Relevant modes were given consistent processing-age values; unused modes were identified for the explicit cron-disable setting instead of being left partially configured.",
+          "I then checked the provider-level batch count and confirmed the expected order was eligible to reach the status-check strategy. This made the grouping boundary and configuration completeness visible in the investigation, instead of treating the issue as a generic cron or API failure."
+        ]
+      },
+      {
+        heading: "Resilience: Empty Provider Responses",
+        body: [
+          "Once the order reaches the provider strategy, the response can still be missing its results list. The original path streamed that list without checking it, which could throw a null-pointer exception and abort the cron processing flow.",
+          "I added guards for a null response and for null or empty results. Those cases are handled as no approved payment found, with the affected order logged so processing can continue for other orders. Focused unit-test coverage was added for the missing-response cases."
+        ]
+      },
+      {
+        heading: "Validation Approach",
+        body: [
+          "The useful checkpoints are the number of orders collected for the provider, whether the expected order enters the strategy, whether a status lookup is issued for its provider reference, and whether a null or empty response leaves the job able to continue. Each checkpoint separates selection, integration, and response-handling failures."
+        ]
+      },
+      {
+        heading: "Engineering Takeaway",
+        body: [
+          "When a scheduled integration groups work by a shared provider, inspect every configuration record participating in that group, not only the storefront-visible mode. Then make external responses defensive at the boundary so one incomplete result cannot interrupt unrelated work."
+        ]
+      }
+    ],
+    takeaways: [
+      "A successful cron execution does not guarantee the expected order reached its provider strategy.",
+      "Provider-keyed grouping makes configuration on unused or test modes relevant to production order selection.",
+      "Validate batch membership and outbound status calls separately from scheduler status.",
+      "Treat null and empty provider results as an expected no-match case, not as an unhandled exception.",
+      "Log the affected order and continue processing independent orders in the batch."
+    ]
+  },
+  {
     id: "orika-order-mapper-bytecode-limit",
     title: "When Mapping Becomes Too Big",
     eyebrow: "SAP Commerce debugging note",

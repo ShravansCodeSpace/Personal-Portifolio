@@ -1,0 +1,62 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="675" fill="#0C0C0C"/>
+  <defs>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(610 320) rotate(90) scale(375 650)">
+      <stop stop-color="#BBCCD7" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#0C0C0C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <path d="M0 510C220 440 355 464 510 512C698 571 850 546 1200 440" stroke="#BBCCD7" stroke-opacity="0.08" stroke-width="2"/>
+  <path d="M0 145C188 206 370 210 536 158C726 98 918 100 1200 177" stroke="#BBCCD7" stroke-opacity="0.08" stroke-width="2"/>
+
+  <text x="76" y="74" fill="#646973" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="4">PAYMENT ORDER STATUS FLOW</text>
+  <text x="76" y="112" fill="#FCFDFF" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700">Selection, provider lookup, resilient response handling</text>
+
+  <g>
+    <rect x="76" y="172" width="268" height="348" rx="18" fill="#131314" stroke="#43474A" stroke-width="2"/>
+    <text x="104" y="216" fill="#FCFDFF" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3">ELIGIBLE ORDERS</text>
+    <rect x="104" y="250" width="212" height="84" rx="12" fill="#1F2020" stroke="#BBCCD7" stroke-opacity="0.55"/>
+    <text x="126" y="284" fill="#FCFDFF" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">Temporary order</text>
+    <text x="126" y="309" fill="#8D9194" font-family="Inter, Arial, sans-serif" font-size="13">store • status • age</text>
+    <rect x="104" y="356" width="212" height="84" rx="12" fill="#171819" stroke="#43474A"/>
+    <text x="126" y="390" fill="#C4C7CA" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">Order stays queued</text>
+    <text x="126" y="415" fill="#8D9194" font-family="Inter, Arial, sans-serif" font-size="13">no status call observed</text>
+    <text x="104" y="481" fill="#646973" font-family="Inter, Arial, sans-serif" font-size="12" letter-spacing="2">CHECK BATCH MEMBERSHIP</text>
+  </g>
+
+  <g>
+    <rect x="466" y="172" width="268" height="348" rx="18" fill="#131314" stroke="#43474A" stroke-width="2"/>
+    <text x="494" y="216" fill="#FCFDFF" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3">SHARED PROVIDER</text>
+    <rect x="494" y="250" width="212" height="74" rx="12" fill="#1F2020" stroke="#BBCCD7" stroke-opacity="0.55"/>
+    <text x="516" y="281" fill="#C4C7CA" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Active payment mode</text>
+    <text x="516" y="303" fill="#8D9194" font-family="Inter, Arial, sans-serif" font-size="12">age window configured</text>
+    <rect x="494" y="342" width="212" height="74" rx="12" fill="#211A17" stroke="#E9A15B" stroke-opacity="0.8"/>
+    <text x="516" y="373" fill="#FCFDFF" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Unused test mode</text>
+    <text x="516" y="395" fill="#D9AD83" font-family="Inter, Arial, sans-serif" font-size="12">missing age settings</text>
+    <text x="494" y="456" fill="#E9A15B" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">FILTER CAN REPLACE BATCH</text>
+    <text x="494" y="482" fill="#8D9194" font-family="Inter, Arial, sans-serif" font-size="12">review every mode in the group</text>
+  </g>
+
+  <g>
+    <rect x="856" y="172" width="268" height="348" rx="18" fill="#131314" stroke="#43474A" stroke-width="2"/>
+    <text x="884" y="216" fill="#FCFDFF" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3">STATUS RESPONSE</text>
+    <rect x="884" y="250" width="212" height="74" rx="12" fill="#171819" stroke="#BBCCD7" stroke-opacity="0.55"/>
+    <text x="906" y="281" fill="#C4C7CA" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Provider lookup</text>
+    <text x="906" y="303" fill="#8D9194" font-family="Inter, Arial, sans-serif" font-size="12">status by payment reference</text>
+    <rect x="884" y="342" width="212" height="74" rx="12" fill="#15201D" stroke="#69CDA5" stroke-opacity="0.8"/>
+    <text x="906" y="373" fill="#FCFDFF" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Null-safe handling</text>
+    <text x="906" y="395" fill="#9CC8B4" font-family="Inter, Arial, sans-serif" font-size="12">no match • continue batch</text>
+    <text x="884" y="466" fill="#646973" font-family="Inter, Arial, sans-serif" font-size="12" letter-spacing="2">FAILURE ISOLATED</text>
+  </g>
+
+  <path d="M344 286H450" stroke="#BBCCD7" stroke-opacity="0.65" stroke-width="3"/>
+  <path d="M440 276L456 286L440 296" stroke="#BBCCD7" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M734 286H840" stroke="#BBCCD7" stroke-opacity="0.65" stroke-width="3"/>
+  <path d="M830 276L846 286L830 296" stroke="#BBCCD7" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="466" cy="286" r="5" fill="#BBCCD7"/>
+  <circle cx="856" cy="286" r="5" fill="#69CDA5"/>
+
+  <path d="M76 564H1124" stroke="#43474A" stroke-opacity="0.55"/>
+  <text x="76" y="608" fill="#646973" font-family="Inter, Arial, sans-serif" font-size="14" letter-spacing="3">SAP COMMERCE • PAYMENT INTEGRATION • BATCH RESILIENCE</text>
+</svg>
