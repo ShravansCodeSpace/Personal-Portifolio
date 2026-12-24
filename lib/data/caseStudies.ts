@@ -220,14 +220,15 @@ export const caseStudies: CaseStudy[] = [
         heading: "Root Cause: Shared-Provider Grouping",
         body: [
           "The global processor grouped temporary orders by payment provider, not by payment-mode code. Multiple live and test modes therefore contributed to the same provider batch. Some unused modes were missing the minimum and maximum order-age settings used by the selection logic; as the modes were iterated, an empty or differently filtered list could replace the batch collected for that provider.",
-          "The active order and its provider reference were valid. The order was being lost earlier, while the shared-provider batch was assembled."
+          "The active order and its provider reference were valid. A read-only diagnostic showed the order present immediately after its age-window selection, then absent after a later mode sharing the provider replaced the list with fallback orders. The provider strategy received the final list, so it never saw the target order."
         ]
       },
       {
         heading: "Implementation and Configuration Review",
         body: [
           "I compared the complete set of payment modes that used the provider, including modes not exposed in the storefront. Relevant modes were given consistent processing-age values; unused modes were identified for the explicit cron-disable setting instead of being left partially configured.",
-          "I then checked the provider-level batch count and confirmed the expected order was eligible to reach the status-check strategy. This made the grouping boundary and configuration completeness visible in the investigation, instead of treating the issue as a generic cron or API failure."
+          "I compared batch membership before and after each mode was processed, not just the final count. This isolated the overwrite even when the final provider list still contained other orders. The proposed code safeguard is to initialize the fallback list only when the provider has no existing entry, while continuing to merge age-window results.",
+          "I also outlined a read-only configuration scan for missing providers, partial or invalid age windows, and fallback modes that follow configured modes within the same provider group. The scan flags risk; it does not change orders or replace runtime verification."
         ]
       },
       {
@@ -252,7 +253,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     takeaways: [
       "A successful cron execution does not guarantee the expected order reached its provider strategy.",
-      "Provider-keyed grouping makes configuration on unused or test modes relevant to production order selection.",
+      "A later fallback mode can overwrite an already-selected order in a provider-keyed batch; check membership before and after each update.",
+      "Use a read-only configuration scan and regression tests for shared-provider modes with missing configuration.",
       "Validate batch membership and outbound status calls separately from scheduler status.",
       "Treat null and empty provider results as an expected no-match case, not as an unhandled exception.",
       "Log the affected order and continue processing independent orders in the batch."
